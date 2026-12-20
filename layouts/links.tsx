@@ -4,7 +4,7 @@ import SocialIconLink from 'components/links/SocialIconLink';
 import type { LinksPage } from 'contentlayer/generated';
 import Head from 'next/head';
 import { getCanonicalUrl, SITE_ORIGIN } from 'lib/seo.mjs';
-import Image from 'next/image';
+import Image from 'components/StaticImage';
 import {
   Fragment,
   useEffect,
@@ -215,6 +215,7 @@ export default function LinksLayout({
             <div className={styles.bottomImageLink}>
               <Image
                 src={bottomImageSrc}
+                unoptimized={bottomImageSrc === bottomImageJpg}
                 alt="Editorial running image"
                 width={1536}
                 height={2304}

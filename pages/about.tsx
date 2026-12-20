@@ -1,8 +1,6 @@
 import Container from 'components/Container';
-import Image from 'next/image';
+import Image from 'components/StaticImage';
 import Link from 'next/link';
-import avatarBW from 'public/avatar-bw.jpg';
-import avatar from 'public/avatar.jpg';
 
 
 export default function About() {
@@ -55,8 +53,8 @@ export default function About() {
               <Image
                 alt="Iain Smith headshot"
                 width={400}
-                quality={100}
-                src={avatar}
+                height={400}
+                src="/avatar.jpg"
                 className="rounded-md"
               />
             </a>
@@ -64,8 +62,8 @@ export default function About() {
               <Image
                 alt="Iain Smith headshot"
                 width={400}
-                quality={100}
-                src={avatarBW}
+                height={400}
+                src="/avatar-bw.jpg"
                 className="rounded-md"
               />
             </a>
