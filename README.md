@@ -39,7 +39,7 @@ I was highly inspired by [Lee Rob's blog](https://github.com/leerob/leerob.io) a
 - `pages/*` - All other static pages.
 - `prisma/*` - My Prisma schema, which uses a PlanetScale MySQL database.
 - `public/*` - Static assets including fonts and images.
-- `scripts/*` - Two useful scripts to generate an RSS feed and a sitemap.
+- `scripts/*` - Build helpers for images, Contentlayer, RSS and the sitemap.
 - `styles/*` - A small amount of global styles. I'm mostly using vanilla Tailwind CSS.
 
 ## Running Locally
@@ -72,5 +72,24 @@ Please review the [license](https://github.com/b099l3/iainsmith.me/blob/main/LIC
   ---
 ```
 
-- add banner image to /static/images/<slug>/banner.webp
-  - If gif, png, jpg - use the [convert script](scripts/convert2webp.sh)
+- Put the original banner under `public/static/images/<slug>/` and reference its original URL in the front matter and MDX.
+
+## Responsive images
+
+Keep the original files and URLs. `yarn dev` and `yarn build` run `yarn images`
+automatically. Run it again after replacing an original while the server is
+running. It writes WebPs to `public/generated-images/` and a lookup table to
+`lib/generated-images.json`. Both outputs are ignored by Git.
+
+The script scans JPEGs, PNGs and WebPs in `public/static/images/`, plus the
+two current avatar files. It skips animations and files under 24 KiB. Article
+variants stop at 1344px or the original width, whichever is smaller.
+
+Use the existing MDX image components or `components/StaticImage` with a
+local path, dimensions and alt text. The component keeps Next's loading
+behaviour and directs the browser to static files. Use the original path for
+download and sharing links. Remote images still use the configured loader.
+
+After building, check `/newsletter/5` on desktop and mobile. The banner should
+load before scrolling, later photos should load near the viewport, and local
+photos should use static URLs. Check `/about` for the full-size headshot links.

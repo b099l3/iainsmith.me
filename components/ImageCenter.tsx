@@ -1,4 +1,5 @@
-import Image, { type ImageProps } from 'next/image';
+import type { ImageProps } from 'next/image';
+import Image from 'components/StaticImage';
 
 export default function ImageCenter(props: ImageProps) {
   // Next 12 only uses sizes with a responsive or fill layout.

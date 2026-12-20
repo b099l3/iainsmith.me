@@ -2,7 +2,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "prebuild": "node ./scripts/contentlayer-build.mjs --clearCache",
+    "images": "node ./scripts/generate-images.mjs",
+    "predev": "yarn images",
+    "prebuild": "yarn images && node ./scripts/contentlayer-build.mjs --clearCache",
     "build": "CONTENTLAYER_PREBUILT=1 next build",
     "postinstall": "prisma generate",
     "postbuild": "node ./scripts/generate-rss.mjs && node ./scripts/generate-sitemap.mjs",
@@ -28,6 +30,7 @@
     "react-icons": "^4.9.0",
     "react-syntax-highlighter": "^15.5.0",
     "remark-mdx-code-meta": "^2.0.0",
+    "sharp": "0.34.3",
     "swr": "1.3.0",
     "unsplash-js": "^7.0.18",
     "use-delayed-render": "^0.0.7"

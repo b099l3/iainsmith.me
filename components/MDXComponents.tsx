@@ -10,7 +10,7 @@ import Step from 'components/Step';
 import YouTube from 'components/YouTube';
 import Analytics from 'components/metrics/Analytics';
 import YouTubeCard from 'components/metrics/Youtube';
-import Image from 'next/image';
+import Image from 'components/StaticImage';
 import Link from 'next/link';
 
 const CustomLink = (props) => {
@@ -29,7 +29,15 @@ const CustomLink = (props) => {
 };
 
 function RoundedImage(props) {
-  return <Image alt={props.alt} className="rounded-lg" {...props} />;
+  const wide = !props.layout && Number(props.width) > 672;
+  return (
+    <Image
+      alt={props.alt}
+      className="rounded-lg"
+      sizes={wide ? '(max-width: 672px) 100vw, 672px' : undefined}
+      {...props}
+    />
+  );
 }
 
 function RoundedImageWithTheme(props) {
