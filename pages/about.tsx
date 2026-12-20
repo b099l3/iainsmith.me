@@ -55,7 +55,6 @@ export default function About() {
               <Image
                 alt="Iain Smith headshot"
                 width={400}
-                quality={100}
                 src={avatar}
                 className="rounded-md"
               />
@@ -64,7 +63,6 @@ export default function About() {
               <Image
                 alt="Iain Smith headshot"
                 width={400}
-                quality={100}
                 src={avatarBW}
                 className="rounded-md"
               />
