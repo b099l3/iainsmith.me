@@ -2,7 +2,7 @@ import Container from 'components/Container';
 import Subscribe from 'components/Subscribe';
 import type { Newsletter } from 'contentlayer/generated';
 import { format, parseISO } from 'date-fns';
-import Image from 'next/image';
+import Image from 'components/StaticImage';
 import type { PropsWithChildren } from 'react';
 
 

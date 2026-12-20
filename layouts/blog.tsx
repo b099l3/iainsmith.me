@@ -3,7 +3,7 @@ import Container from 'components/Container';
 import ViewCounter from 'components/ViewCounter';
 import type { Blog, Category as BlogCategory } from 'contentlayer/generated';
 import { format, parseISO } from 'date-fns';
-import Image from 'next/image';
+import Image from 'components/StaticImage';
 import type { PropsWithChildren } from 'react';
 import { BsArrowUpCircle } from "react-icons/bs";
 

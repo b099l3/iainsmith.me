@@ -9,3 +9,7 @@ public/feed.xml
 
 # Contentlayer
 .contentlayer
+
+# Rebuilt from the original images by yarn images
+/public/generated-images/
+/lib/generated-images.json
