@@ -1,9 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
-    "deploymentEnabled": {
-      "codex/seo-fixes": false
-    }
+    "deploymentEnabled": false
   },
   "cleanUrls": true,
   "headers": [
@@ -71,5 +69,5 @@
       "source": "/flutter-hackathon-hack20",
       "destination": "/blog/flutter-hackathon-hack20"
     }
-    ]
+  ]
 }
