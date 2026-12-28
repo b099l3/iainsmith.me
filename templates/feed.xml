@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Iain Smith</title>
+  <link>{{config.extra.origin}}/</link>
+  <atom:link href="{{config.extra.origin}}/feed.xml" rel="self" type="application/rss+xml" />
+  <description>Personal and technical writing by Iain Smith</description>
+  {% for post in pages %}{% if not post.extra.back_issue %}
+    <item>
+      <title>{{post.title | escape}}</title>
+      <link>{{config.extra.origin}}{{<permalink path={post.path} />}}</link>
+      <guid isPermaLink="false">{% if post.extra.legacy_guid %}{{post.extra.legacy_guid}}{% else %}{{config.extra.origin}}{{<permalink path={post.path} />}}{% endif %}</guid>
+      <pubDate>{{post.date | date(format="%a, %d %b %Y 00:00:00 +0000")}}</pubDate>
+      <description>{% if post.description %}{{post.description | escape}}{% else %}{{post.content | striptags | trim | replace(from="&amp;", to="&") | truncate(length=240) | escape}}{% endif %}</description>
+    </item>
+  {% endif %}{% endfor %}
+</channel>
+</rss>

@@ -1,0 +1,22 @@
+{# Keep the full original and any animation. Do not send multi-frame files to resize_image. #}
+{% component photo(src, alt, animated=false, priority=false, gallery=false, @config) -%}
+{% set path = "static" ~ src -%}
+{% set meta = get_image_metadata(path=path) -%}
+{% set widths = [384, 704, 1408] -%}
+{% set sizes = "(max-width: 744px) calc(100vw - 40px), 704px" -%}
+{% if gallery -%}
+  {% set widths = [144, 232, 460] -%}
+  {% set sizes = "(max-width: 744px) calc((100vw - 64px)/3), 227px" -%}
+{% endif -%}
+{% set candidates = "" -%}
+{% if not animated and src is not ending_with(pat=".gif") and src is not ending_with(pat=".avif") -%}
+  {% for w in widths -%}
+    {% if w < meta.width -%}
+      {% set image = resize_image(path=path, width=w, op="fit_width", format="webp", quality=82) -%}
+      {% set url = image.url | replace(from=config.base_url, to="") -%}
+      {% set_global candidates = candidates ~ url ~ " " ~ w ~ "w, " -%}
+    {% endif -%}
+  {% endfor -%}
+{% endif -%}
+<img src="{{src | escape}}" alt="{{alt | escape}}" width="{{meta.width}}" height="{{meta.height}}" {% if candidates %}srcset="{{candidates}}{{src | escape}} {{meta.width}}w" sizes="{{sizes}}" {% endif %}{% if priority %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{%- endcomponent %}

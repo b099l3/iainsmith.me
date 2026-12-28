@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="intro">
+    <h1>Hi, I’m Iain.</h1>
+    <p>I’m a <a href="/work">mobile engineer</a> in Edinburgh. I run marathons, ride bikes and occasionally <a href="/newsletter/5#i-am-a-runner">run out to sea</a> when the tide’s out.</p>
+  </div>
+  {% include "coast.html" %}
+  <section>
+    <div class="row"><h2>Recent writing</h2><a href="/writing">All writing →</a></div>
+    {% set writing = get_section(path="writing/_index.md") %}
+    <ul class="entries">
+    {% for post in writing.pages %}{% if loop.index <= 3 %}{{<entry post />}}{% endif %}{% endfor %}
+    </ul>
+  </section>
+  <section class="project">
+    <h2>Something I made</h2>
+    <a href="/blog/flutter-vikings-2022">
+      <img width="189" height="200" src="/static/images/flutter-vikings-2022/sunstone.webp" alt="">
+      <span><strong>Sunstone ↗</strong>I built a conference planner on the way to Oslo. Then I got there and found people using it.</span>
+    </a>
+  </section>
+{% endblock %}

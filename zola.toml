@@ -1,0 +1,11 @@
+base_url = "https://www.iainsmith.me"
+title = "Iain Smith"
+description = "Personal writing, running and mobile development from Iain Smith in Edinburgh."
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+[markdown]
+smart_punctuation = false
+[markdown.highlighting]
+theme = "github-dark"
+[extra]
+origin = "https://www.iainsmith.me"

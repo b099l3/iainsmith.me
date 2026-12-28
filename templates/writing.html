@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Writing</h1>
+  <nav class="jump" aria-label="Writing sections"><a href="#personal">Personal</a><a href="#tech">Tech writing</a><a href="#snippets">Snippets</a></nav>
+  <section>
+    <h2 id="personal">Personal</h2>
+    <ul class="entries">{% for post in section.pages %}{% if not post.extra.tech %}{{<entry post />}}{% endif %}{% endfor %}</ul>
+  </section>
+  <section>
+    <h2 id="tech">Tech writing</h2>
+    <ul class="entries">{% for post in section.pages %}{% if post.extra.tech %}{{<entry post />}}{% endif %}{% endfor %}</ul>
+  </section>
+  <section>
+    <h2 id="snippets">Snippets</h2>
+    {% set snippets = get_section(path="snippets/_index.md") %}
+    <ul class="entries">{% for post in snippets.pages %}{{<entry post />}}{% endfor %}</ul>
+  </section>
+{% endblock %}

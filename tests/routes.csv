@@ -1,0 +1,68 @@
+Group,Path,Proposed response,Destination,Acceptance check
+Existing page,/,200,/,Latest three entries from one list. Name links home.
+Existing page,/about,200,/about,"Verify running and links anchors, profile links and both headshot downloads."
+Existing page,/blog,Permanent redirect,/writing#tech,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/newsletter,Permanent redirect,/writing#personal,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/snippets,Permanent redirect,/writing#snippets,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/dashboard,Permanent redirect,/about#running,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/shop,200,/shop,"Unlisted and noindex. Test existing saved state, both modes, filters, clipboard and reset."
+Existing page,/blog/flutter-declarative-ui-toolkit,200,/blog/flutter-declarative-ui-toolkit,"Quoted alt text, code and animated WebPs."
+Existing page,/blog/flutter-hackathon-hack20,200,/blog/flutter-hackathon-hack20,"Check both video links, including the six-minute start."
+Existing page,/blog/flutter-how-to-use-debounce-increment-control,200,/blog/flutter-how-to-use-debounce-increment-control,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/blog/flutter-twirp-buf-protobuf-1,404,,"Exclude from public output, feed, sitemap and navigation. Retain source in archive."
+Existing page,/blog/flutter-vikings-2022,200,/blog/flutter-vikings-2022,"Check animated gallery, original image paths and Riverpod callout."
+Existing page,/blog/future-proof-your-flutter-env,200,/blog/future-proof-your-flutter-env,"Nested alerts, linked headings, comparisons, animations and code."
+Existing page,/category/draft,404,,"Exclude from public output, feed, sitemap and navigation. Retain source in archive."
+Existing page,/category/event,Permanent redirect,/writing#tech,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/category/flutter,Permanent redirect,/writing#tech,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/category/review,404,,"Exclude from public output, feed, sitemap and navigation. Retain source in archive."
+Existing page,/category/testing,404,,"Exclude from public output, feed, sitemap and navigation. Retain source in archive."
+Existing page,/category/thoughts,Permanent redirect,/writing#tech,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/links,Permanent redirect,/about#links,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/newsletter/0,200,/newsletter/0,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/newsletter/1,200,/newsletter/1,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/newsletter/2,200,/newsletter/2,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/newsletter/3,200,/newsletter/3,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/newsletter/4,200,/newsletter/4,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/newsletter/5,200,/newsletter/5,"Check wide table, images, captions, and gallery TODO."
+Existing page,/newsletter/6,200,/newsletter/6,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/now,Permanent redirect,/about,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing page,/snippets/dart-add-inbetween-items,200,/snippets/dart-add-inbetween-items,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/dart-enhanced-enums,200,/snippets/dart-enhanced-enums,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/dart-test,200,/snippets/dart-test,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/dart-truncating-division-operator,200,/snippets/dart-truncating-division-operator,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/flutter-check-widget-tree-for-bloc,200,/snippets/flutter-check-widget-tree-for-bloc,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/flutter-constructor-syntax,200,/snippets/flutter-constructor-syntax,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/flutter-list-generator,200,/snippets/flutter-list-generator,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/flutter-update,200,/snippets/flutter-update,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/snippets/vscode-snippet-statelesswidget,200,/snippets/vscode-snippet-statelesswidget,"Preserve content, original URL, heading IDs and internal links. Review at phone width."
+Existing page,/uses,Permanent redirect,/about,Exact path only. Preserve child URLs. Verify destination including any section ID.
+Existing shortcut,/resume,Permanent redirect,/work#cv,Confirm replacement for Read.cv and check target ID.
+Existing shortcut,/30,Redirect,https://calendly.com/iain-smith/30min,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/15,Redirect,https://calendly.com/iain-smith/15min,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/youtube,Redirect,https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/live,Redirect,https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA/live,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/linkedin,Redirect,https://www.linkedin.com/in/iainsmithmobile/,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/stackoverflow,Redirect,https://stackoverflow.com/users/1107580/iain-smith,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/github,Redirect,https://github.com/b099l3,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/strava,Redirect,https://www.strava.com/athletes/23360470,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/future-proof-your-flutter-env,Permanent redirect,/blog/future-proof-your-flutter-env,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/flutter-hackathon-hack20,Permanent redirect,/blog/flutter-hackathon-hack20,Verify destination and any external account before retaining. No redirect chain within the site.
+Existing shortcut,/shopping-list,Permanent redirect,/shop,Verify destination and any external account before retaining. No redirect chain within the site.
+API pattern,/api/runs,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/strava/latest-activity,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/github,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/now-playing,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/top-tracks,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/views/[slug],Review before retirement,,Export historical counts first. Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/views,Review before retirement,,Export historical counts first. Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/subscribe,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/subscribers,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/views/top-posts,Review before retirement,,Export historical counts first. Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+API pattern,/api/youtube,Review before retirement,,Check callers and remove UI requests. Retire with 404 or 410 only after dependencies are resolved. Do not redirect to HTML.
+Launch check,/writing,200,/writing,"Check #personal, #tech and #snippets. Verify all 21 published entries."
+Launch check,/work,200,/work,"Verify #cv, professional profile, project examples and contact route."
+Launch check,/feed.xml,200,/feed.xml,Five historical item IDs unchanged. No replay or draft leakage.
+Launch check,/sitemap.xml,200,/sitemap.xml,Compare listed URLs with indexable 200 routes.
+Launch check,/robots.txt,200,/robots.txt,Correct www sitemap URL. Do not block discovery of the shop noindex directive.
+Launch check,/missing-page-test,404,,Correct 404 status with a link home.

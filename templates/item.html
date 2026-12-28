@@ -1,0 +1,7 @@
+{% component details_for(item) %}
+<span class="itemDetails">
+  <span class="itemName">{{item.name}}</span>
+  <span class="quantity">{{item.quantity}}</span>
+  {% if item.note %}<span class="itemNote">{{item.note}}</span>{% endif %}
+</span>
+{% endcomponent %}

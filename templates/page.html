@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  {% set snippet = page.extra.logo %}
+  <article>
+    {% if page.date or snippet %}
+      <div class="byline">
+      {% if snippet %}<a href="/writing#snippets">Snippets</a>
+      {% elif page.extra.tech %}<a href="/writing#tech">Tech writing</a>
+      {% else %}<a href="/writing#personal">Personal</a>{% endif %}
+      {% if page.date %} · <time datetime="{{page.date}}">{{page.date | date(format="%e %B %Y")}}</time>{% endif %}
+      </div>
+    {% endif %}
+    <h1>{{page.title}}</h1>
+    {% if snippet %}<p class="summary-text">{{page.description}}</p>{% endif %}
+    <div class="prose{% if page.slug == "vscode-snippet-statelesswidget" %} wrap{% endif %}">{{page.content | safe}}</div>
+    {% if page.date or snippet %}<p class="return"><a href="/writing">← All writing</a></p>{% endif %}
+  </article>
+{% endblock %}

@@ -22,52 +22,156 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "on"
+        }
+      ]
     }
   ],
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "/writing#tech",
+      "permanent": true
+    },
+    {
+      "source": "/newsletter",
+      "destination": "/writing#personal",
+      "permanent": true
+    },
+    {
+      "source": "/snippets",
+      "destination": "/writing#snippets",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/about#running",
+      "permanent": true
+    },
+    {
+      "source": "/category/event",
+      "destination": "/writing#tech",
+      "permanent": true
+    },
+    {
+      "source": "/category/flutter",
+      "destination": "/writing#tech",
+      "permanent": true
+    },
+    {
+      "source": "/category/thoughts",
+      "destination": "/writing#tech",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/about#links",
+      "permanent": true
+    },
+    {
+      "source": "/now",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/uses",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
       "source": "/resume",
-      "destination": "https://read.cv/iainsmith"
+      "destination": "/work#cv",
+      "permanent": true
     },
     {
       "source": "/30",
-      "destination": "https://calendly.com/iain-smith/30min"
+      "destination": "https://calendly.com/iain-smith/30min",
+      "permanent": false
     },
     {
       "source": "/15",
-      "destination": "https://calendly.com/iain-smith/15min"
+      "destination": "https://calendly.com/iain-smith/15min",
+      "permanent": false
     },
     {
       "source": "/youtube",
-      "destination": "https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA"
+      "destination": "https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA",
+      "permanent": false
     },
     {
       "source": "/live",
-      "destination": "https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA/live"
+      "destination": "https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA/live",
+      "permanent": false
     },
     {
       "source": "/linkedin",
-      "destination": "https://www.linkedin.com/in/iainsmithmobile/"
+      "destination": "https://www.linkedin.com/in/iainsmithmobile/",
+      "permanent": false
     },
     {
       "source": "/stackoverflow",
-      "destination": "https://stackoverflow.com/users/1107580/iain-smith"
+      "destination": "https://stackoverflow.com/users/1107580/iain-smith",
+      "permanent": false
     },
     {
       "source": "/github",
-      "destination": "https://github.com/b099l3"
+      "destination": "https://github.com/b099l3",
+      "permanent": false
     },
     {
       "source": "/strava",
-      "destination": "https://www.strava.com/athletes/23360470"
+      "destination": "https://www.strava.com/athletes/23360470",
+      "permanent": false
     },
     {
       "source": "/future-proof-your-flutter-env",
-      "destination": "/blog/future-proof-your-flutter-env"
+      "destination": "/blog/future-proof-your-flutter-env",
+      "permanent": true
     },
     {
       "source": "/flutter-hackathon-hack20",
-      "destination": "/blog/flutter-hackathon-hack20"
+      "destination": "/blog/flutter-hackathon-hack20",
+      "permanent": true
+    },
+    {
+      "source": "/shopping-list",
+      "destination": "/shop",
+      "permanent": true
     }
-  ]
+  ],
+  "framework": null,
+  "buildCommand": "./tools/build.sh",
+  "installCommand": "echo \"Using pinned Zola\"",
+  "outputDirectory": "public",
+  "trailingSlash": false
 }

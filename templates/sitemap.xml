@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for entry in entries %}
+{% set path = entry.permalink | replace(from=config.base_url, to="") %}
+{% if path != "/shop/" %}
+<url><loc>{{config.extra.origin}}{% if path == "/" %}/{% else %}{% for part in path | split(pat="/") %}{% if part %}/{{part}}{% endif %}{% endfor %}{% endif %}</loc></url>
+{% endif %}
+{% endfor %}
+</urlset>

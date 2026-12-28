@@ -1,0 +1,10 @@
+{% component permalink(path) -%}
+{% for part in path | split(pat="/") %}{% if part %}/{{part}}{% endif %}{% endfor %}
+{%- endcomponent %}
+
+{% component entry(post) %}
+<li><a class="entry" href="{{<permalink path={post.path} />}}">
+  <span>{{post.title}}</span>
+  {% if post.date %}<time datetime="{{post.date}}">{{post.date | date(format="%e %b %Y")}}</time>{% endif %}
+</a></li>
+{% endcomponent %}

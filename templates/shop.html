@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block assets %}
+<link rel="stylesheet" href="/shop.css">
+<script defer src="/shop.js"></script>
+{% endblock %}
+{% block content %}
+{% set shop = load_data(path="data/shop.json") %}
+<div class="page">
+  <header class="header">
+    <span class="eyebrow">THE EVERYDAY LIST</span>
+    <h1>Good food.<br><span>Less figuring it out.</span></h1>
+    <p>Check what’s at home, then take the rest to Aldi.</p>
+    <div class="tags"><span>1 person</span><span>4 days</span><span>Simple ingredients</span></div>
+  </header>
+  <noscript>Turn on JavaScript to tick items and save your list on this device.</noscript>
+  <div class="summary" aria-live="polite">
+    <div><strong id="checks"></strong><span>to check at home</span></div>
+    <div><strong id="needed"></strong><span>left to buy</span></div>
+    <div><strong id="basket"></strong><span>in the basket</span></div>
+  </div>
+  <div class="switcher" role="group" aria-label="List view">
+    <button data-mode="stock"><span>01</span> Check at home</button>
+    <button data-mode="shopping"><span>02</span> Shopping list</button>
+  </div>
+  <p id="storage" class="warning" role="status" hidden>Your browser couldn’t save this list. You can still use it here or copy it before leaving.</p>
+  <section id="stock">
+    <div class="sectionHeader"><h2>Check the cupboards</h2><p>Check how much you have. “Need it” adds a refill to your shopping list.</p></div>
+    <ul class="items">
+      {% for item in shop.items %}{% if item.checkFirst %}
+      <li class="stockItem" data-stock="{{item.id}}">
+        {{<details_for item />}}
+        <div class="choices" role="group" aria-label="{{item.name}}">
+          <button data-choice="have">Have it</button><button data-choice="need">Need it</button>
+        </div>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+    <div class="nextStep"><p id="progress"></p><button class="primaryButton" data-mode="shopping">Open shopping list →</button></div>
+  </section>
+  <section id="shopping">
+    <div class="sectionHeader"><h2>Shopping list</h2><p>Tick items as you pick them up. Skip anything you already have.</p></div>
+    <p id="reminder" class="checkReminder"><button data-mode="stock">Finish checking at home</button> — unchecked refills aren’t added yet.</p>
+    <div class="toolbar">
+      <label><input id="hide" type="checkbox"> Hide picked-up items</label>
+      <button id="copy">Copy remaining list</button>
+    </div>
+    <textarea rows="12" class="copyArea" aria-label="Remaining shopping list" readonly hidden></textarea>
+    {% for group in shop.groups %}
+    <section class="groceryGroup" aria-label="{{group}}">
+      <h3>{{group}} <span></span></h3>
+      {% if group == "Training supplies" %}<p class="hint">These may need your usual supplier rather than Aldi.</p>{% endif %}
+      <ul class="items">
+        {% for item in shop.items %}{% if item.group == group %}
+        <li class="buyItem" data-id="{{item.id}}">
+          <label><input type="checkbox">{{<details_for item />}}</label>
+          <button class="skipButton" aria-label="Skip {{item.name}}">Skip</button>
+        </li>
+        {% endif %}{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    <div class="empty" hidden><p>Nothing left to buy.</p></div>
+    <details class="skipped">
+      <summary>Already at home</summary>
+      <ul>{% for item in shop.items %}
+        <li data-back="{{item.id}}">{{item.name}} <button aria-label="Add {{item.name}} back">Add back</button></li>
+      {% endfor %}</ul>
+    </details>
+  </section>
+  <p class="notice" role="status"></p>
+  <details class="meals">
+    <summary>Meal ideas <span>{{shop.meals | length}} meals</span></summary>
+    <div class="mealGrid">
+      {% for meal in shop.meals %}
+      <article class="recipe">
+        <h3>{{meal.name}}</h3><p>{{meal.ingredients}}</p>
+        {% if meal.recipe %}
+        <div class="recipeMeta"><span>{{meal.recipe.servings}}</span><span>{{meal.recipe.time}}</span></div>
+        <div class="recipeColumns">
+          <div><h4>Ingredients</h4><ul>{% for row in meal.recipe.ingredients %}<li>{{row}}</li>{% endfor %}</ul></div>
+          <div><h4>Method</h4><ol>{% for row in meal.recipe.steps %}<li>{{row}}</li>{% endfor %}</ol></div>
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </details>
+  <footer class="listFooter"><button id="reset">Start a new shop</button></footer>
+</div>
+{% endblock %}

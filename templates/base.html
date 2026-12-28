@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% set title = config.title %}
+    {% set description = config.description %}
+    {% set image = "/static/images/banner.webp" %}
+    {% set path = "/" %}
+    {% if page %}
+      {% set path = page.path %}
+      {% set title = page.title %}
+      {% if page.description %}{% set description = page.description %}{% endif %}
+      {% if page.extra.image %}{% set image = page.extra.image %}{% endif %}
+    {% elif section %}
+      {% set path = section.path %}
+      {% if section.description %}{% set description = section.description %}{% endif %}
+      {% if section.title %}{% set title = section.title %}{% endif %}
+    {% else %}
+      {% set path = "/404/" %}
+      {% set title = "Page not found" %}
+    {% endif %}
+    {% set route = "" %}
+    {% for part in path | split(pat="/") %}
+      {% if part %}{% set_global route = route ~ "/" ~ part %}{% endif %}
+    {% endfor %}
+    {% if route == "" %}{% set route = "/" %}{% endif %}
+    {% set canonical = config.extra.origin ~ route %}
+    <title>{{ title }}{% if route != "/" %} – Iain Smith{% endif %}</title>
+    <meta name="description" content="{{ description }}">
+    {% if route in ["/shop", "/404"] %}<meta name="robots" content="noindex, follow">{% endif %}
+    {% if route != "/404" %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:site_name" content="Iain Smith">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="{{ config.extra.origin }}{{ image }}">
+    {% if page and page.date %}
+      <meta property="og:type" content="article">
+      <meta property="article:published_time" content="{{page.date}}">
+    {% else %}<meta property="og:type" content="website">{% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/static/favicons/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/static/favicons/site.webmanifest">
+    <link rel="alternate" type="application/rss+xml" title="Iain Smith" href="/feed.xml">
+    <link rel="stylesheet" href="/site.css">
+    {% block assets %}{% endblock %}
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/">Iain Smith<span>.</span></a>
+      <nav aria-label="Main">
+        <a href="/writing" {% if route not in ["/", "/about", "/work", "/shop", "/404"] %}aria-current="{% if route == '/writing' %}page{% else %}location{% endif %}"{% endif %}>Writing</a>
+        <a href="/work" {% if route == '/work' %}aria-current="page"{% endif %}>Work</a>
+        <a href="/about" {% if route == '/about' %}aria-current="page"{% endif %}>About</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    <footer class="foot">
+      <a href="/feed.xml">RSS for personal and tech writing</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
