@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
   <div class="intro">
-    <h1>Hi, I’m Iain.</h1>
-    <p>I’m a <a href="/work">mobile engineer</a> in Edinburgh. I run marathons, ride bikes and occasionally <a href="/newsletter/5#i-am-a-runner">run out to sea</a> when the tide’s out.</p>
+    <div>
+      <h1>Hi, I’m Iain.</h1>
+      <p>I’m a <a href="/work">mobile engineer</a> in Edinburgh. I run marathons, ride bikes and occasionally <a href="/newsletter/5#i-am-a-runner">run out to sea</a> when the tide’s out.</p>
+    </div>
+    {% include "coast.html" %}
   </div>
-  {% include "coast.html" %}
   <section>
-    <div class="row"><h2>Recent writing</h2><a href="/writing">All writing →</a></div>
+    <div class="row"><h2>Recent writing</h2><a href="/writing">All writing <span aria-hidden="true">→</span></a></div>
     {% set writing = get_section(path="writing/_index.md") %}
     <ul class="entries">
     {% for post in writing.pages %}{% if loop.index <= 3 %}{{<entry post />}}{% endif %}{% endfor %}
@@ -15,8 +17,14 @@
   <section class="project">
     <h2>Something I made</h2>
     <a href="/blog/flutter-vikings-2022">
-      <img width="189" height="200" src="/static/images/flutter-vikings-2022/sunstone.webp" alt="">
-      <span><strong>Sunstone ↗</strong>I built a conference planner on the way to Oslo. Then I got there and found people using it.</span>
+      <svg viewBox="0 0 88 76" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <g transform="rotate(-12 44 38)">
+          <path d="M6 27 23 8H65L82 27 44 71Z" fill="var(--sun)"/>
+          <path d="M6 27H82M23 8l6 19L44 8l15 19 6-19M29 27l15 44 15-44M6 27l29 10 9 34M82 27 53 37l-9 34"/>
+          <path d="M6 27 23 8l6 19H6l38 44-15-44M59 27l6-19 17 19Z" fill="currentColor"/>
+        </g>
+      </svg>
+      <span><strong>Sunstone <span aria-hidden="true">→</span></strong>I built a conference planner on the way to Oslo. Then I got there and found people using it.</span>
     </a>
   </section>
 {% endblock %}

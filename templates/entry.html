@@ -4,7 +4,16 @@
 
 {% component entry(post) %}
 <li><a class="entry" href="{{<permalink path={post.path} />}}">
-  <span>{{post.title}}</span>
+  <span>{{<headline post />}}</span>
   {% if post.date %}<time datetime="{{post.date}}">{{post.date | date(format="%e %b %Y")}}</time>{% endif %}
 </a></li>
 {% endcomponent %}
+
+{# The five original technical posts have pictograms before their titles. #}
+{% component headline(post) -%}
+{% if post.extra.legacy_guid -%}
+  {% for word in post.title | split(pat=" ") %}{% if not loop.first %}{{word}}{% if not loop.last %} {% endif %}{% endif %}{% endfor %}
+{%- else -%}
+  {{post.title}}
+{%- endif %}
+{%- endcomponent %}

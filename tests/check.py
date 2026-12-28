@@ -75,6 +75,9 @@ for path, doc in docs.items():
                 for candidate in attrs['srcset'].split(','):
                     check_link(path, candidate.strip().split()[0])
 
+assert 'headshots' not in docs['/about'].ids
+assert not any(a.get('href', '').startswith('/avatar') for a in docs['/about'].select('a'))
+
 rows = list(csv.DictReader((root / 'tests/routes.csv').open(encoding='utf-8')))
 assert len(rows) == 67
 assert set(rules) == {r['Path'] for r in rows if 'redirect' in r['Proposed response'].lower()}

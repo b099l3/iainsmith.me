@@ -1,6 +1,6 @@
 Group,Path,Proposed response,Destination,Acceptance check
 Existing page,/,200,/,Latest three entries from one list. Name links home.
-Existing page,/about,200,/about,"Verify running and links anchors, profile links and both headshot downloads."
+Existing page,/about,200,/about,"Verify running and links anchors and social profiles. No headshot links."
 Existing page,/blog,Permanent redirect,/writing#tech,Exact path only. Preserve child URLs. Verify destination including any section ID.
 Existing page,/newsletter,Permanent redirect,/writing#personal,Exact path only. Preserve child URLs. Verify destination including any section ID.
 Existing page,/snippets,Permanent redirect,/writing#snippets,Exact path only. Preserve child URLs. Verify destination including any section ID.

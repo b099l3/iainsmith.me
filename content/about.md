@@ -16,7 +16,3 @@ I once set myself the goal of running round Cramond Island. You can only get the
 [Instagram](https://www.instagram.com/hey.iain/) · [GitHub](https://github.com/b099l3) · [YouTube](https://www.youtube.com/channel/UCo5dBfzoOjAtuSo5Hr6P9YA) · [Substack](https://substack.com/@heyiain)
 
 For work enquiries, [get in touch](/work#cv).
-
-## Headshots
-
-Full-size downloads in [colour](/avatar.jpg) or [black and white](/avatar-bw.jpg).
